@@ -153,7 +153,7 @@ func TestRuntimeShutdownWaitsForAnActiveConcurrentShutdown(t *testing.T) {
 		Provider: provider, Chain: settings.Chain(settings.Global()), Definitions: []settings.Definition{key},
 		Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Minute,
 		RefreshInterval: 10 * time.Millisecond,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Minute, MaxStaleness: time.Minute,
 				OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,
@@ -290,7 +290,7 @@ func TestRuntimeCloseHonorsItsDeadlineWhileRefreshDrains(t *testing.T) {
 		Provider: provider, Chain: settings.Chain(settings.Global()), Definitions: []settings.Definition{key},
 		Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Minute,
 		RefreshInterval: 10 * time.Millisecond,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Minute, MaxStaleness: time.Minute,
 				OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,
@@ -361,7 +361,7 @@ func TestRuntimeCancellationDrainsRefreshAndReconnectLoops(t *testing.T) {
 		Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second,
 		RefreshInterval: 10 * time.Millisecond, Invalidations: source, WatchBuffer: 1,
 		ReconnectDelay: time.Minute, InvalidationDebounce: time.Minute,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Minute, MaxStaleness: time.Minute,
 				OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,
@@ -398,7 +398,7 @@ func TestRuntimeBoundsInvalidationStormsAndReconcilesMalformedHints(t *testing.T
 		Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second,
 		Invalidations: source, WatchBuffer: 1, ReconnectDelay: 10 * time.Millisecond,
 		InvalidationDebounce: 20 * time.Millisecond,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Minute, MaxStaleness: time.Minute,
 				OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,
@@ -453,7 +453,7 @@ func TestRuntimeClampsCallerJitterWithoutLosingStartup(t *testing.T) {
 				Provider: durable, Chain: settings.Chain(settings.Global()), Definitions: []settings.Definition{key},
 				Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second,
 				MaxJitter: 10 * time.Millisecond, Jitter: test.jitter,
-				Policies: map[settings.SettingClass]settings.ClassPolicy{
+				Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 					settings.ClassStandard: {
 						FreshFor: time.Minute, MaxStaleness: time.Minute,
 						OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,
@@ -492,7 +492,7 @@ func TestRuntimePeriodicRefreshRecoversAfterATransientFailure(t *testing.T) {
 		Provider: provider, Chain: settings.Chain(settings.Global()), Definitions: []settings.Definition{key},
 		Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second,
 		RefreshInterval: 10 * time.Millisecond,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Minute, MaxStaleness: time.Minute,
 				OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,
@@ -671,7 +671,7 @@ func mustRuntimeWithSource(t *testing.T, provider settings.Provider, source sett
 		Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second,
 		Invalidations: source, WatchBuffer: 1, ReconnectDelay: 10 * time.Millisecond,
 		InvalidationDebounce: 10 * time.Millisecond,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Minute, MaxStaleness: time.Minute,
 				OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,
@@ -690,7 +690,7 @@ func mustRuntimeWithStore(t *testing.T, provider settings.Provider, store settin
 	runtime, err := settings.NewRuntime(settings.RuntimeConfig{
 		Provider: provider, Chain: settings.Chain(settings.Global()), Definitions: []settings.Definition{key},
 		Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second, SnapshotStore: store,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Minute, MaxStaleness: time.Minute,
 				OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,

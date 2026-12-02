@@ -126,7 +126,7 @@ func TestRuntimeRejectsCallerDefinitionThatWeakensRegisteredPolicy(t *testing.T)
 		Provider: durable, Chain: settings.Chain(settings.Global()),
 		Definitions: []settings.Definition{registered, registeredDefault}, Clock: clock,
 		Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Second, MaxStaleness: 5 * time.Second,
 				OnUnavailable: settings.UseDefault, OnStale: settings.UseDefault,
@@ -199,7 +199,7 @@ func TestRuntimeReadinessHonorsExactStaleBoundariesForOneClass(t *testing.T) {
 	runtime, err := settings.NewRuntime(settings.RuntimeConfig{
 		Provider: durable, Chain: settings.Chain(settings.Global()), Definitions: []settings.Definition{key},
 		Clock: clock, Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Second, MaxStaleness: 5 * time.Second,
 				OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,
@@ -383,7 +383,7 @@ func TestRuntimeRejectsWritesOutsideItsRegisteredSnapshotBeforeCommit(t *testing
 	runtime, err := settings.NewRuntime(settings.RuntimeConfig{
 		Provider: durable, Chain: settings.Chain(settings.Global()), Definitions: []settings.Definition{key},
 		Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassSecret: {
 				FreshFor: time.Minute, MaxStaleness: time.Minute,
 				OnUnavailable: settings.FailClosed, OnStale: settings.FailClosed,
@@ -592,7 +592,7 @@ func mustRuntime(t testing.TB, provider settings.Provider, clock settings.Runtim
 	runtime, err := settings.NewRuntime(settings.RuntimeConfig{
 		Provider: provider, Chain: settings.Chain(settings.Global()), Definitions: definitions,
 		Clock: clock, Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Minute, MaxStaleness: time.Minute,
 				OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,
@@ -800,7 +800,7 @@ func (provider *blockingFleetProvider) BulkGet(ctx context.Context, scopes []set
 		}
 	}
 	records, err := provider.Provider.BulkGet(ctx, scopes, keys)
-	if err == nil && provider.corrupt {
+	if err == nil && provider.corrupt && len(records) > 0 {
 		records[0].Data = []byte("unsafe")
 	}
 	return records, err
