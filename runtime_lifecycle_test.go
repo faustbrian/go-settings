@@ -34,7 +34,7 @@ func TestRuntimeConvergesAcrossInvalidationLossReorderingAndMixedVersions(t *tes
 		Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second,
 		ReconnectDelay:       10 * time.Millisecond,
 		InvalidationDebounce: 10 * time.Millisecond, Invalidations: source, WatchBuffer: 4,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Second, MaxStaleness: time.Second,
 				OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,
@@ -138,7 +138,7 @@ func TestRuntimePeriodicRefreshRepairsACompletelyLostInvalidation(t *testing.T) 
 		Provider: durable, Chain: settings.Chain(settings.Global()), Definitions: []settings.Definition{key},
 		Provenance: settings.ProvenancePostgreSQL, RefreshTimeout: time.Second,
 		RefreshInterval: 20 * time.Millisecond,
-		Policies: map[settings.SettingClass]settings.ClassPolicy{
+		Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			settings.ClassStandard: {
 				FreshFor: time.Second, MaxStaleness: time.Second,
 				OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,

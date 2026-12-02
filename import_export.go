@@ -225,7 +225,7 @@ func Import(ctx context.Context, provider Provider, registry *Registry, document
 		mutation := Mutation{
 			Scope: entry.Scope, Key: entry.Key, Action: action,
 			CodecID: entry.CodecID, CodecVersion: entry.CodecVersion,
-			Sensitive: definition.Sensitive(), Change: options.Change,
+			Sensitive: definition.Sensitive(), Change: options.Change, //nolint:nilaway // Registry.Register, the only writer of definitions, rejects nil, so a definition Lookup reports present is non-nil.
 		}
 		if action == ActionSet {
 			mutation.Data = append([]byte(nil), entry.Data...)

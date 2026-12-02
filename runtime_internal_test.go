@@ -13,7 +13,7 @@ func TestRuntimeWithoutPeriodicWorkOwnsNoBackgroundLoop(t *testing.T) {
 	runtime, err := NewRuntime(RuntimeConfig{
 		Provider: internalSnapshotProvider{}, Chain: Chain(Global()), Definitions: []Definition{key},
 		Provenance: ProvenanceProvider, RefreshTimeout: time.Second,
-		Policies: map[SettingClass]ClassPolicy{
+		Policies: map[SettingClass]ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			ClassStandard: {
 				FreshFor: time.Minute, MaxStaleness: time.Minute,
 				OnUnavailable: FailClosed, OnStale: ServeLastKnownGood, OnExpired: FailClosed,
@@ -57,7 +57,7 @@ func TestRefreshLoopCancellationDuringDebounceSkipsRefresh(t *testing.T) {
 			refreshAttempted <- struct{}{}
 			return ctx.Err()
 		}),
-		Policies: map[SettingClass]ClassPolicy{
+		Policies: map[SettingClass]ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 			ClassStandard: {
 				FreshFor: time.Minute, MaxStaleness: time.Minute,
 				OnUnavailable: FailClosed, OnStale: ServeLastKnownGood, OnExpired: FailClosed,
@@ -105,7 +105,7 @@ func TestRuntimeConstructionRejectsDefaultEncodingFailure(t *testing.T) {
 		_, err := NewRuntime(RuntimeConfig{
 			Provider: internalSnapshotProvider{}, Chain: Chain(Global()), Definitions: []Definition{definition},
 			Provenance: ProvenanceProvider, RefreshTimeout: time.Second,
-			Policies: map[SettingClass]ClassPolicy{
+			Policies: map[SettingClass]ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 				ClassStandard: {
 					FreshFor: time.Minute, MaxStaleness: time.Minute,
 					OnUnavailable: UseDefault, OnStale: UseDefault, OnExpired: UseDefault,

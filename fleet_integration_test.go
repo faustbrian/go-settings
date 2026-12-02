@@ -85,7 +85,7 @@ WHERE application_name = $1 AND pid <> pg_backend_pid()`, applicationName); err 
 			RefreshInterval: 5 * time.Second,
 			Invalidations:   provider, WatchBuffer: 8, ReconnectDelay: 50 * time.Millisecond,
 			InvalidationDebounce: 10 * time.Millisecond,
-			Policies: map[settings.SettingClass]settings.ClassPolicy{
+			Policies: map[settings.SettingClass]settings.ClassPolicy{ //nolint:exhaustive,nolintlint // a runtime needs policies only for the classes its definitions use
 				settings.ClassStandard: {
 					FreshFor: time.Minute, MaxStaleness: time.Minute,
 					OnUnavailable: settings.FailClosed, OnStale: settings.ServeLastKnownGood,
