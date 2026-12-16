@@ -177,6 +177,20 @@
       "count": 1
     },
     {
+      "rule_id": "context/no-background",
+      "path": "settingstest/conformance.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "a8a7d8c3f8780683be03e3f6cf74d233d395c5454e4e24350ef08db594f358b6",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "snapshot.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "6f9ca69c79019dbf195bcd3305a47ce89c6f12203c172283596063726f8fc982",
+      "count": 1
+    },
+    {
       "rule_id": "missing-enum-map-key",
       "path": "snapshot_persistence_test.go",
       "message_key": "missing-keys",
