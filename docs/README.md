@@ -1,6 +1,6 @@
 # Documentation
 
-[Repository entry](../README.md) · [Versioned ecosystem](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/README.md)
+[Repository entry](../README.md)
 
 Start with the repository README for installation, ownership and version
 boundaries, then select the guide for your operation.
@@ -22,5 +22,4 @@ boundaries, then select the guide for your operation.
 - [Schema management](schema-management.md) — `docs/schema-management.md`
 - [Scopes and precedence](scopes-and-precedence.md) — `docs/scopes-and-precedence.md`
 - [Secret handling](secrets.md) — `docs/secrets.md`
-- [Source documentation audit](source-documentation-audit.md) — `docs/source-documentation-audit.md`
 - [Testing and local commands](testing.md) — `docs/testing.md`

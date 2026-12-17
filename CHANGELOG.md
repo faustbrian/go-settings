@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Changed
+
+- Run CI with this repository's own `scripts/check.sh` and standard tools
+  pinned in `tools/go.mod`: `go vet`, race-enabled tests, glippy, govulncheck,
+  gosec, gitleaks and apidiff, with PostgreSQL and Valkey as service
+  containers. The repository no longer depends on go-library-tools;
+  `.golib.yaml`, `modules.json`, `packages.json`, the golib Makefile, the
+  cspell setup, the API baseline and the `.verification` evidence are removed.
+
 ### Security
 
 - Build with Go 1.27.3 to address GO-2026-6809 in `crypto/x509`.

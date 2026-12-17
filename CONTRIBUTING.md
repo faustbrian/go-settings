@@ -4,7 +4,7 @@
 
 1. Read [`AGENTS.md`](AGENTS.md) and the affected package's docs.
 2. Run the affected package's deterministic tests as described below.
-3. Identify owned dependencies and reverse dependants in `modules.json`.
+3. Inspect direct consumers when changing a public or composition contract.
 4. Preserve unrelated work and generated/corpus provenance.
 
 ## Changes
@@ -53,65 +53,33 @@ The deterministic command executes fuzz seeds/corpus, not active fuzzing.
 Provider tests skip when `POSTGRES_URL` or `VALKEY_ADDR` is absent; an
 unconfigured direct test run does not qualify durable providers or the
 PostgreSQL/Valkey fleet integration.
-Install the verified public v2.4.0 binary archive for your platform from
-[go-library-tools releases](https://github.com/faustbrian/go-library-tools/releases/tag/v2.4.0),
-checking `checksums.txt` against `.golib.yaml` and the archive against that
-checksum set. Put the extracted `golib` binary on `PATH`; do not build Tools
-from source. CI verifies the same published release while checking out its
-pinned reusable workflow source.
+`scripts/check.sh` runs the same checks as CI: `go vet`, `go test -race`, the
+glippy lint configured in `.glippy.toml`, govulncheck and gosec. Tool versions
+are pinned in `tools/go.mod`, so the Go toolchain is the only prerequisite.
+Run one step with `scripts/check.sh test` (or `vet`, `lint`, `vuln`, `gosec`).
+`API_BASE=<commit> scripts/check.sh api` fails on incompatible API changes
+since that commit; CI runs it against the pull request's base. CI provides
+PostgreSQL and Valkey as service containers and runs a 2s fuzz smoke for each
+of the five fuzz targets. No test tag is declared. The registry workload does
+not assert business outcomes, and the snapshot characterization uses
+sequential writes; neither alone proves concurrent snapshot coherence. Report
+unavailable or failing commands.
+
+glippy accepts the existing findings recorded in `.glippy-baseline.json`; new
+findings fail. Fix a finding, or suppress it inline with
+`//glippy:ignore <rule> <reason>`. Regenerate the baseline after fixing
+findings with:
 
 ```bash
-make inventory
-make check
-make ci
-make specification-check
-golib mutation --module . --package .
+GOWORK=off go tool -modfile=tools/go.mod glippy lint --config=.glippy.toml --generate-baseline=.glippy-baseline.json ./...
 ```
 
-Run adjacent Make commands in one disposable-cache session as shown above.
-`make check` and `make ci` run the bounded local contract with declared
-PostgreSQL/Valkey fixtures; they are not Docker- or database-free. No test tag
-is declared. CI also validates repository/cohesion structure and offline
-specification authority. The targeted root race runs once with a two-minute
-timeout: the registry/read/write/snapshot workload exercises synchronization,
-the snapshot characterization preserves a captured value/version across later
-writes, and lifecycle assertions require concurrent startup/close/shutdown to
-join startup and refuse restart after closure. The registry workload does not
-assert business outcomes, and the snapshot characterization uses sequential
-writes; neither alone proves concurrent snapshot coherence.
-Base-free checks run seeds/corpus; changed-source CI selects causal active
-fuzz smoke. Optional mutation is limited to one package, one worker and a
-twenty-minute deadline.
-
-Select full qualification and release rehearsal explicitly:
-
-```bash
-make check-full
-make specification-check-online
-golib api check
-golib release dry-run --module .
-```
-
-Full checks retain all five declared fuzz targets at 2s/2m each, the 100x
-root/memory/Valkey benchmark operation and all original module gates. The
-scheduled carrier uses the shared bounded route; scheduling does not itself
-select full qualification. Online specification checking fetches
-authority/errata sources when applicable. Release rehearsal can run locally.
-Report unavailable or failing commands; bounded checks alone do not establish
-release qualification.
+Secret scanning runs gitleaks with `.gitleaks.toml`. Reviewed false positives
+go in `.gitleaksignore` as exact finding fingerprints.
 
 ## Adding A Module
 
 Follow [repository structure policy](AGENTS.md#repository-structure). New modules
-require an explicit purpose, ownership boundary, dependency review, package
-catalog entry, full quality gates, documentation, changelog, license, security
-policy, compatibility plan, and release dry-run.
-
-## Source Documentation
-
-Install the checksum-pinned public verifier declared in `.golib.yaml`.
-`make source-docs-check` validates objective Go comment, marker, link and
-generated-producer structure; `make check`, `make check-full` and `make ci`
-require it before their existing checks. Shared CI runs the same strict
-contract and includes its result in Required. This is structural enforcement,
-not a substitute for source-truth review or behavioral verification.
+require an explicit purpose, ownership boundary, dependency review, full
+quality gates, documentation, changelog, license, security policy and
+compatibility plan.

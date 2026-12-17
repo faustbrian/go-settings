@@ -2,9 +2,6 @@
 
 [![CI](https://github.com/faustbrian/go-settings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-settings/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-required-blue)](https://github.com/faustbrian/go-settings/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-risk_selected-blue)](CONTRIBUTING.md#verification)
-[![Mutation](https://img.shields.io/badge/mutation-optional_local%2Fselected_scheduled-blue)](CONTRIBUTING.md#verification)
-[![Documentation](https://img.shields.io/badge/docs-checked_in_CI-blue)](docs/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-settings/v2.svg)](https://pkg.go.dev/github.com/faustbrian/go-settings/v2)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-settings?sort=semver)](https://github.com/faustbrian/go-settings/releases)
 [![Go](https://img.shields.io/badge/go-1.27.0-00ADD8?logo=go)](https://go.dev/)
@@ -68,17 +65,12 @@ deprecated `Close(ctx)` method remains a compatibility alias; see the
 
 ## Development
 
-`make check` and `make ci` use the published tool pinned in `.golib.yaml` for
-bounded verification with PostgreSQL/Valkey fixtures and targeted root
-synchronization/lifecycle races. No test tag is declared. Base-free checks
-run seeds; changed-source CI selects active fuzz smoke. `make check-full`
-retains all explicit full campaigns. Scheduled CI uses the shared bounded
-route. See [contributor verification](CONTRIBUTING.md#verification) for isolated
-tests, installation, private-cache sessions and explicit release rehearsal.
+`scripts/check.sh` runs the same checks as CI. The live PostgreSQL and Valkey
+tests skip unless `POSTGRES_URL` and `VALKEY_ADDR` are set; CI provides both.
+No test tag is declared. See [contributor verification](CONTRIBUTING.md#verification)
+for isolated tests and private-cache sessions.
 
 ## Documentation
-
-- [Source contract audit](docs/source-documentation-audit.md)
 
 - [Quick start](docs/quick-start.md)
 - [API reference](docs/api.md)
@@ -98,16 +90,6 @@ tests, installation, private-cache sessions and explicit release rehearsal.
 Requires Go 1.27+, PostgreSQL 16 or 17 for durability, and Valkey 9 when
 caching is enabled. Licensed under the [MIT License](LICENSE).
 
-For ecosystem-wide selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/README.md)
-and its
-[Persistence and durability family](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/design-language.md#package-families-and-selection).
-
 ## Documentation navigation
 
 [Complete documentation map](docs/README.md#complete-documentation-map) · [Current source package map](docs/package-map.md)
-
-Use the [versioned ecosystem entry](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/README.md) for package
-selection. The [frozen compatibility cohort](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/compatibility-sets.md)
-is separate from current package releases and unpublished source changes.
-Adopting them does not silently update that cohort.
